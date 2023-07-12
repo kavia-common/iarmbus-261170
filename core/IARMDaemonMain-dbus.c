@@ -56,7 +56,7 @@ printf(FORMAT, __VA_ARGS__);\
 
 #else
 
-#define INT_LOG(FORMAT, ...)      printf(FORMAT, __VA_ARGS__)
+#define INT_LOG(FORMAT, ...)      printf(FORMAT"%s", __VA_ARGS__)
 
 #endif
 
