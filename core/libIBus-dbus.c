@@ -213,8 +213,8 @@ IARM_Result_t IARM_Bus_Connect(void)
 
     IBUS_Lock(lock);
     if (m_initialized && !m_connected) {
+	retCode = Register();
         if (retCode == IARM_RESULT_SUCCESS) {
-            Register();
             m_connected = 1;
         }
     }
@@ -1083,11 +1083,13 @@ static IARM_Result_t Register(void)
         log("Registering %s\r\n", m_member->selfName);
     	rc = IARM_Call(IARM_BUS_DAEMON_NAME, IARM_BUS_DAEMON_API_RegisterMember, (void *)m_member, (int *)&retCode);
         if((rc != IARM_RESULT_SUCCESS) || (retCode != IARM_RESULT_SUCCESS))
-            log("%s failed to invoke RegisterMember method\n", __FUNCTION__);
+            log(" %s failed to invoke RegisterMember method  rc:%d retCode:%d \n", __FUNCTION__,rc,retCode);
     }
     else {
         log("NOT Registering %s\r\n", m_member->selfName);
     }
+    if(rc != IARM_RESULT_SUCCESS) retCode = rc;
+  
     return retCode;
 }
 

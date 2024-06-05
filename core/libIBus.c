@@ -216,8 +216,8 @@ IARM_Result_t IARM_Bus_Connect(void)
 
     IBUS_Lock(lock);
     if (m_initialized && !m_connected) {
+	retCode = Register();
         if (retCode == IARM_RESULT_SUCCESS) {
-            Register();
             m_connected = 1;
         }
     }
